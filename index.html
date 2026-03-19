@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herbal Shampoo · DIY Recipe</title>
+    <!-- Google Fonts & Font Awesome (free icons) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ----- CSS variables (light theme default) ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.2s ease;
+            line-height: 1.5;
+        }
+
+        :root {
+            --bg-primary: #f9f7f3;
+            /* soft cream */
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #2d3e2c;
+            --text-secondary: #4a5b47;
+            --accent-green: #3f6a3f;
+            --accent-brown: #8b6e4b;
+            --border-light: #e2dcd2;
+            --shadow: 0 12px 28px -8px rgba(0, 40, 0, 0.1), 0 4px 12px rgba(0, 20, 0, 0.06);
+            --icon-bg: #eaf2e3;
+            --diagram-bg: #f1efe7;
+            --card-hover: #f5f2eb;
+            --toggle-bg: #d9d0bd;
+            --toggle-icon: #3f2e1b;
+        }
+
+        body.dark {
+            --bg-primary: #1a241a;
+            --bg-secondary: #253225;
+            --bg-card: #2d3a2d;
+            --text-primary: #e3e9dd;
+            --text-secondary: #c5d0bb;
+            --accent-green: #7fb07f;
+            --accent-brown: #b9a187;
+            --border-light: #4a5542;
+            --shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.3);
+            --icon-bg: #3b4a3b;
+            --diagram-bg: #2f3a2f;
+            --card-hover: #3f4f3f;
+            --toggle-bg: #4a5b47;
+            --toggle-icon: #f0ead2;
+        }
+
+        /* ----- utility & layout ----- */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        section {
+            padding: 2.5rem 0;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--accent-green);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--accent-brown);
+            border-radius: 4px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 18px;
+            object-fit: cover;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-green);
+            color: white;
+            font-weight: 600;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 8px 16px -6px rgba(55, 90, 40, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 24px -8px rgba(55, 90, 40, 0.4);
+            background-color: var(--accent-brown);
+        }
+
+        body.dark .btn {
+            box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.6);
+        }
+
+        /* header & dark toggle */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 1.8rem;
+            background-color: var(--bg-secondary);
+            box-shadow: 0 4px 12px rgba(0, 20, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+            background-color: rgba(var(--bg-secondary), 0.8);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--accent-green);
+        }
+
+        .dark-toggle {
+            background: var(--toggle-bg);
+            border: none;
+            border-radius: 40px;
+            width: 56px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5px;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.3s;
+        }
+
+        .dark-toggle i {
+            font-size: 1rem;
+            color: var(--toggle-icon);
+            z-index: 2;
+            transition: color 0.2s;
+        }
+
+        .toggle-thumb {
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            left: 3px;
+            transition: transform 0.3s, background 0.2s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark .toggle-thumb {
+            transform: translateX(26px);
+            background: #2d3e2c;
+        }
+
+        .dark-toggle i.fa-sun {
+            margin-left: 2px;
+        }
+
+        .dark-toggle i.fa-moon {
+            margin-right: 2px;
+        }
+
+        /* ===== HERO SECTION with floating image ===== */
+        .hero {
+            background: linear-gradient(115deg, rgba(235, 245, 225, 0.8), rgba(210, 225, 190, 0.7)), url('https://images.unsplash.com/photo-1525610556091-7b6ee3f9f30c?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            border-radius: 0 0 40px 40px;
+            padding: 2.5rem 1.5rem;
+            color: #1e3a2a;
+        }
+
+        body.dark .hero {
+            background: linear-gradient(115deg, #1e2a1ecc, #1e2a1ecc), url('https://images.unsplash.com/photo-1525610556091-7b6ee3f9f30c?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            color: #f0f7e6;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1 1 350px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin-bottom: 2.2rem;
+            opacity: 0.9;
+        }
+
+        .hero-image {
+            flex: 1 1 300px;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            width: 440px;
+            border-radius: 40px 40px 40px 40px;
+            box-shadow: var(--shadow);
+            animation: float 3s ease-in-out infinite;
+            border: 4px solid rgba(255, 255, 240, 0.3);
+            background: white;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-16px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* ingredients grid */
+        .ingredient-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 28px;
+            padding: 1.6rem 1rem 1.6rem;
+            box-shadow: var(--shadow);
+            transition: all 0.25s ease;
+            text-align: center;
+            border: 1px solid var(--border-light);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: var(--card-hover);
+            box-shadow: 0 24px 36px -12px rgba(40, 70, 40, 0.3);
+        }
+
+        .card img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid var(--accent-brown);
+            padding: 3px;
+            background: white;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .card .quantity {
+            font-weight: 600;
+            color: var(--accent-brown);
+            background: var(--icon-bg);
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        /* process steps (interactive) */
+        .steps-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: center;
+            margin: 2.5rem 0;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border-radius: 30px;
+            padding: 1.5rem 1.2rem;
+            flex: 1 1 170px;
+            max-width: 220px;
+            box-shadow: var(--shadow);
+            transition: all 0.25s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease, border 0.2s, background 0.2s, box-shadow 0.2s;
+        }
+
+        .step-card.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-card.active {
+            border-color: var(--accent-green);
+            background: var(--card-hover);
+            box-shadow: 0 28px 32px -12px var(--accent-green);
+        }
+
+        .step-number {
+            background: var(--accent-brown);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .step-icon {
+            font-size: 2.2rem;
+            color: var(--accent-green);
+            margin: 0.5rem 0;
+        }
+
+        .step-card h4 {
+            font-size: 1.3rem;
+        }
+
+        .step-short {
+            font-weight: 500;
+            margin: 0.5rem 0;
+        }
+
+        .step-expand {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, margin 0.2s;
+            background: var(--diagram-bg);
+            border-radius: 18px;
+            padding: 0 0.8rem;
+            margin-top: 0;
+            color: var(--text-secondary);
+        }
+
+        .step-card.active .step-expand {
+            max-height: 200px;
+            /* enough for extra info */
+            padding: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        /* diagram */
+        .diagram-flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem 0.5rem;
+            background: var(--diagram-bg);
+            padding: 2rem;
+            border-radius: 60px;
+            margin-top: 1.5rem;
+        }
+
+        .diagram-item {
+            background: var(--bg-card);
+            padding: 1.2rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            min-width: 140px;
+            text-align: center;
+            color: var(--accent-green);
+        }
+
+        .diagram-arrow {
+            font-size: 2rem;
+            color: var(--accent-brown);
+        }
+
+        /* benefits */
+        .benefits-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .benefit-item {
+            background: var(--bg-card);
+            border-radius: 40px;
+            padding: 2rem 1.8rem;
+            flex: 1 1 180px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: 0.15s;
+        }
+
+        .benefit-item i {
+            font-size: 3rem;
+            color: var(--accent-brown);
+            background: var(--icon-bg);
+            padding: 1.2rem;
+            border-radius: 60px;
+        }
+
+        /* final result */
+        .final-result {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .final-img {
+            width: 240px;
+            border-radius: 40px;
+            transform: rotate(-2deg);
+            box-shadow: 28px 28px 36px -24px rgba(0, 0, 0, 0.3);
+        }
+
+        /* footer */
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            border-top: 1px solid var(--border-light);
+            margin-top: 2rem;
+        }
+
+        /* scroll reveal base */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.6s ease;
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* responsive */
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 2.4rem !important;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .step-card {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .diagram-flow {
+                flex-direction: column;
+            }
+
+            .diagram-arrow {
+                transform: rotate(90deg);
+            }
+
+            .hero-image img {
+                width: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- header with dark mode toggle -->
+    <div class="top-bar">
+        <span class="logo"><i class="fas fa-leaf" style="margin-right: 8px;"></i>Herbal Essence</span>
+        <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">
+            <i class="fas fa-sun"></i>
+            <i class="fas fa-moon"></i>
+            <span class="toggle-thumb"></span>
+        </button>
+    </div>
+
+    <!-- Hero Section with floating image -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-text">
+                <h1>Make Your Own Herbal Shampoo at Home</h1>
+                <p>100% natural • Ayurvedic secret • Zero chemicals</p>
+                <a href="#ingredients" class="btn">🌿 Start Learning</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://image2url.com/r2/default/images/1773887047456-df0f1d64-afb9-407c-9c14-84836029c99e.png"
+                    alt="Herbal shampoo bottle surrounded by fresh leaves" class="floating" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Ingredients Section -->
+    <section id="ingredients">
+        <div class="container">
+            <h2>🌱 Ingredients</h2>
+            <div class="ingredient-grid">
+                <!-- card: Amla -->
+                <div class="card reveal">
+                    <img src="https://images.openai.com/static-rsc-4/gSAWDCihDst36RT3SJ3Z-vO_IiQG5yGiym7_lM77sAoGgvGWYqJbDXpWmbFCchLYKp_UrHfFqGGg3t7-qVeT9BYEPoAECSrQVDyZ1cylEHrb4lTIrnEqmGNmXfQk4k4LSdRsEiYlfoYIzSkvFTx0Hz8DCKVRwRHQOER_E5cSCWVCVdndz-hIzYndqCj6bHd6?purpose=fullsize"
+                        alt="Fresh Amla fruit (Indian gooseberry)" loading="lazy">
+                    <h3>Amla</h3>
+                    <span class="quantity">1 Pao</span>
+                </div>
+                <!-- card: Reetha -->
+                <div class="card reveal">
+                    <img src="https://m.media-amazon.com/images/I/51ELmUZ1C+L._AC_UF1000,1000_QL80_.jpg"
+                        alt="Dried Reetha soap nuts" loading="lazy">
+                    <h3>Reetha</h3>
+                    <span class="quantity">1 Pao</span>
+                </div>
+                <!-- card: Shikakai -->
+                <div class="card reveal">
+                    <img src="https://images.openai.com/static-rsc-4/dlZr6yECH6ciy-8e4IXALWFa_q7eDMbKC_4_Y8-vYpZnVbMW5GKn7pP4na1AMUgvvRadkaZF5Bau7-UAg83sS_5jZa5_LqLIctUVVl-zdIkAlZRxKoaKYQbx9HD1iFONaAklWYIgjq2BvsJ4ia4GErwaHpNGUMokwG0qHn8ik7hut1so2HkfR5EEicfLwzGH?purpose=fullsize"
+                        alt="Shikakai pods powder" loading="lazy">
+                    <h3>Shikakai</h3>
+                    <span class="quantity">1 Pao</span>
+                </div>
+                <!-- card: Glycerin -->
+                <div class="card reveal">
+                    <img src="https://cdn.shopify.com/s/files/1/2017/9315/files/glycerin_480x480.jpg?v=1639682309"
+                        alt="Glycerin bottle" loading="lazy">
+                    <h3>Glycerin</h3>
+                    <span class="quantity">1 Kg</span>
+                </div>
+                <!-- card: Shampoo Base -->
+                <div class="card reveal">
+                    <img src="https://www.youwish.nl/wp-content/uploads/2021/05/shampoo-base-bio.jpg"
+                        alt="Mild shampoo base" loading="lazy">
+                    <h3>Shampoo Base</h3>
+                    <span class="quantity">1 Pao</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section (Interactive steps) -->
+    <section id="process">
+        <div class="container">
+            <h2>🧴 Simple process</h2>
+            <div class="steps-container" id="stepList">
+                <!-- step 1 -->
+                <div class="step-card reveal" data-step="1">
+                    <span class="step-number">1</span>
+                    <div class="step-icon"><i class="fas fa-mortar-pestle"></i></div>
+                    <h4>Crush</h4>
+                    <p class="step-short">Amla, Reetha, Shikakai</p>
+                    <div class="step-expand">Grind into coarse powder using a mixer or mortar-pestle. Retain all fibers.
+                    </div>
+                </div>
+                <!-- step 2 -->
+                <div class="step-card reveal" data-step="2">
+                    <span class="step-number">2</span>
+                    <div class="step-icon"><i class="fas fa-flask"></i></div>
+                    <h4>Add liquids</h4>
+                    <p class="step-short">Glycerin + Shampoo base</p>
+                    <div class="step-expand">Pour glycerin 1kg and 1 pao mild shampoo base over the crushed herbs.</div>
+                </div>
+                <!-- step 3 -->
+                <div class="step-card reveal" data-step="3">
+                    <span class="step-number">3</span>
+                    <div class="step-icon"><i class="fas fa-spoon"></i></div>
+                    <h4>Mix well</h4>
+                    <p class="step-short">Combine all 5 ingredients</p>
+                    <div class="step-expand">Stir thoroughly for 5–7 minutes until it forms a consistent paste.</div>
+                </div>
+                <!-- step 4 -->
+                <div class="step-card reveal" data-step="4">
+                    <span class="step-number">4</span>
+                    <div class="step-icon"><i class="fas fa-clock"></i></div>
+                    <h4>Store</h4>
+                    <p class="step-short">8 days in a cool place</p>
+                    <div class="step-expand">Transfer to an airtight glass jar. Keep away from sunlight for exactly 8
+                        days.</div>
+                </div>
+                <!-- step 5 -->
+                <div class="step-card reveal" data-step="5">
+                    <span class="step-number">5</span>
+                    <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                    <h4>Ready</h4>
+                    <p class="step-short">After 8 days</p>
+                    <div class="step-expand">Strain if needed. Your herbal shampoo is now nutrient-rich and ready to
+                        use.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diagram Section: visual flow -->
+    <section id="diagram">
+        <div class="container">
+            <h2>⚡ At a glance</h2>
+            <div class="diagram-flow">
+                <span class="diagram-item"><i class="fas fa-seedling"></i> Ingredients</span>
+                <span class="diagram-arrow"><i class="fas fa-arrow-right"></i></span>
+                <span class="diagram-item"><i class="fas fa-blender"></i> Mixing</span>
+                <span class="diagram-arrow"><i class="fas fa-arrow-right"></i></span>
+                <span class="diagram-item"><i class="fas fa-hourglass-half"></i> 8 days storage</span>
+                <span class="diagram-arrow"><i class="fas fa-arrow-right"></i></span>
+                <span class="diagram-item"><i class="fas fa-soap"></i> Ready shampoo</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits">
+        <div class="container">
+            <h2>✨ Why herbal?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item reveal"><i class="fas fa-leaf"></i>
+                    <h3>Chemical-free</h3>
+                    <p>No sulfates, no parabens</p>
+                </div>
+                <div class="benefit-item reveal"><i class="fas fa-brain"></i>
+                    <h3>Hair strengthening</h3>
+                    <p>Amla & Shikakai reduce fall</p>
+                </div>
+                <div class="benefit-item reveal"><i class="fas fa-star"></i>
+                    <h3>Natural shine</h3>
+                    <p>Reetha adds volume & gloss</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Result Section -->
+    <section id="final">
+        <div class="container">
+            <h2>🧖‍♀️ Your result</h2>
+            <div class="final-result">
+                <img class="final-img"
+                    src="https://evergreennaturalcare.com.au/wp-content/uploads/2020/01/combo-product-2-1.jpg"
+                    alt="Finished herbal shampoo bottle with herbs around">
+                <div style="max-width: 400px;">
+                    <h3 style="font-size: 2rem;">Ready after 8 days</h3>
+                    <p style="font-size: 1.2rem;">Strain, bottle, and enjoy the goodness of pure Ayurveda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>🌿 100% natural • traditional recipe • made with love</p>
+        <p style="margin-top: 1rem; opacity: 0.7;">© Herbal Shampoo DIY — just for healthy hair</p>
+    </footer>
+
+    <script>
+        (function () {
+            // ----- DARK MODE with localStorage persistence -----
+            const toggleBtn = document.getElementById('darkToggle');
+            const body = document.body;
+            // check local storage
+            const savedTheme = localStorage.getItem('herbalTheme');
+            if (savedTheme === 'dark') {
+                body.classList.add('dark');
+            }
+
+            toggleBtn.addEventListener('click', () => {
+                body.classList.toggle('dark');
+                const isDark = body.classList.contains('dark');
+                localStorage.setItem('herbalTheme', isDark ? 'dark' : 'light');
+            });
+
+            // ----- SCROLL REVEAL (intersection observer) -----
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, { threshold: 0.2, rootMargin: '0px 0px -20px 0px' });
+            revealElements.forEach(el => observer.observe(el));
+
+            // ----- PROCESS STEP INTERACTION (click to expand / highlight) -----
+            const stepCards = document.querySelectorAll('.step-card');
+            // Remove any active class initially, and ensure only one active at a time
+            stepCards.forEach(card => {
+                card.addEventListener('click', function (e) {
+                    // if clicked card is already active -> collapse it (remove active)
+                    if (this.classList.contains('active')) {
+                        this.classList.remove('active');
+                    } else {
+                        // remove active from all cards
+                        stepCards.forEach(c => c.classList.remove('active'));
+                        // add active to current
+                        this.classList.add('active');
+                    }
+                });
+            });
+
+            // (optional) small hover + highlight from scroll is handled by CSS
+
+            // ----- smooth navigation bonus (already smooth from css) -----
+
+            // ensure any pre-existing revealed check after dynamic content
+            // also manually trigger once for elements already visible
+            window.addEventListener('load', () => {
+                revealElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 100) {
+                        el.classList.add('revealed');
+                    }
+                });
+            });
+
+            // for steps that need to be visible on load (if any)
+        })();
+    </script>
+
+    <!-- ensure that images have alt and diagram uses icons -->
+    <!-- bonus: subtle animation on CTA built-in, hover on cards, local storage etc. -->
+    <!-- all inline, no frameworks -->
+</body>
+
+</html>
